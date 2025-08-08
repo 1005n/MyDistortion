@@ -12,6 +12,10 @@ class MainWindow :public juce::DocumentWindow{
 			centreWithSize(getWidth(),getHeight());
 			setVisible(true);
 		}
+		void closeButtonPressed() override
+		{
+			juce::JUCEApplication::getInstance() ->systemRequestedQuit();
+		}
 };
 
 
