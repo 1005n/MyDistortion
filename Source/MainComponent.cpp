@@ -11,17 +11,41 @@ MainComponent::MainComponent()
 									    //引数３：テキストボックスの幅と高さ
 	gainSlider.addListener(this);             //gui上のスライダーの値が変わったらSliderValueCahngedが呼び出される
 						  //しかしどの関数を呼んでいいか分かりません→監視役としてthis（MainComponent)を登録して！という関数
+
+	//ラベル
+	//(表示名,他のオブジェクトにコールバックするかどうか）
+	gainLabel.setText("Gain",juce::dontSendNotification);
+	//gainラベルをgainスライダーにくっつける設定（gainsliderのアドレス,false→スライダーの上に表示）true→スライダーの左の表示
+        gainLabel.attachToComponent(&gainSlider,false);
+	//"Gain"の配置位置の設定（今回は真ん中）
+	gainLabel.setJustificationType(juce::Justification::centred);
+
+
+
 	addAndMakeVisible(toneSlider);
         toneSlider.setRange(500.0,10000.0);
 	toneSlider.setValue(5000.0);
 	toneSlider.setTextBoxStyle(juce::Slider::TextBoxBelow,false,60,20);
 	toneSlider.addListener(this);
 
+	toneLabel.setText("Tone",juce::dontSendNotification);
+	toneLabel.attachToComponent(&toneSlider,false);
+	toneLabel.setJustificationType(juce::Justification::centred);
+
+
+
 	addAndMakeVisible(levelSlider);
 	levelSlider.setRange(0.0,1.0);
 	levelSlider.setValue(0.8);
 	levelSlider.setTextBoxStyle(juce::Slider::TextBoxBelow,false,60,20);
 	levelSlider.addListener(this);
+
+	levelLabel.setText("Level",juce::dontSendNotification);
+	levelLabel.attachToComponent(&levelSlider,false);
+        levelLabel.setJustificationType(juce::Justification::centred);
+
+
+
 
 	setSize(400,200);//ウィンドウサイズ
 	setAudioChannels(1,1);  //第一引数（入力）１（マイク）

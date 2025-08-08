@@ -20,6 +20,7 @@ class MainComponent :public juce::AudioAppComponent,juce::Slider::Listener
 									  //コールバック関数とは何かが起きた時に自動的に呼ばれる関数
 	private:
 	         juce::Slider gainSlider,toneSlider,levelSlider;          //juce::Sliderは型定義、つまりintみたいな感じ。この行では変数宣言しているということ
+		 juce::Label  gainLabel,toneLabel,levelLabel;
 		 float gain = 1.0f;                                       //juceではfloat型を使うのでこの数字はfloat型ですよ、というのを明示的に示すために1.0fと書いている
 	         float tone = 5000.0f; //Hz
 		 float level = 1.0f;
